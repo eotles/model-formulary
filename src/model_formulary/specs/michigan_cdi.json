@@ -5,7 +5,7 @@
   "category": "infectious_disease",
   "type": "logistic",
   "status": "demo",
-  "description": "Structure of a hospital-onset Clostridioides difficile infection (CDI) risk model in the style of the University of Michigan / Wiens lab facility-specific models. The coefficients shipped here are ILLUSTRATIVE PLACEHOLDERS for demonstrating the hosting pipeline — facility-specific CDI models must be trained and validated on local data. Load real weights via MODEL_FORMULARY_PATH or the plugin API.",
+  "description": "Simplified logistic DEMONSTRATION inspired by the Wiens-lab daily CDI risk models (Oh et al. 2018). The published models are two FACILITY-SPECIFIC L2-regularized logistic regressions over thousands of features (demographics, history, daily hospitalization details), with different learned coefficients per site — not a portable six-input calculator, and the per-feature weight tables are not redistributed as a public artifact. The coefficients here are ILLUSTRATIVE PLACEHOLDERS only. A real deployment must be trained and validated on local data per the paper's method.",
   "citation": "Oh J, Makar M, Fusco C, et al. A generalizable, data-driven approach to predict daily risk of Clostridium difficile infection at two large academic health centers. Infect Control Hosp Epidemiol. 2018;39(4):425-433.",
   "inputs": [
     { "id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120 },

@@ -87,11 +87,11 @@ python -m http.server -d docs 8000  # http://localhost:8000
 
 | Tool | Status | Notes |
 | --- | --- | --- |
-| MCURES (in-hospital deterioration) | `demo` | Model *structure* with placeholder coefficients. The published, validated weights are not redistributed here — load yours via `MODEL_FORMULARY_PATH` or a plugin. |
-| Michigan CDI (C. difficile risk) | `demo` | Same: facility-specific models must be trained/validated locally. |
-| eCART | `proprietary` stub | Weights are licensed (AgileMD) and cannot ship. See `examples/ecart_plugin.py` for wrapping a licensed endpoint. |
+| MCURES (in-hospital deterioration) | `demo` | The deployed M-CURES is an **ensemble of classifiers** (`models_dict.joblib`) over a discretized, high-dimensional feature pipeline — not a typed-input calculator — so it cannot be a JSON spec. Host the authors' MIT-licensed artifacts via `examples/mcures_plugin.py`. |
+| Michigan CDI (C. difficile risk) | `demo` | Two **facility-specific L2-logistic** models over thousands of features (Oh et al. 2018); weights are site-specific and not published as a portable table. Train/validate locally. |
+| eCART | `proprietary` stub | Commercial eCART weights are licensed (AgileMD) and not public; wrap a licensed endpoint via `examples/ecart_plugin.py`. The separate, **open** CART points score (Churpek 2012) can be added as a spec once the exact table is sourced. |
 
-Tools with status `demo` emit a prominent warning in every result and on the website. **Never use demo outputs for clinical decisions.**
+Why these are demos/stubs rather than "extracted weights": I researched each model's published sources. The classic calculators above have fixed, published point tables, so they ship as exact specs with golden-value tests. The three ML models do **not** reduce to a few hand-entered inputs — they are binary model ensembles or high-dimensional, facility-specific regressions (M-CURES, Michigan CDI), or fully proprietary (eCART). Hosting them faithfully means loading the real published artifacts through the plugin API and validating against the authors' sample data — never hardcoding guessed coefficients. Tools with status `demo` emit a prominent warning in every result and on the website. **Never use demo outputs for clinical decisions.**
 
 ## Hosting your own models
 

@@ -5,9 +5,9 @@
   "category": "deterioration",
   "type": "stub",
   "status": "proprietary",
-  "description": "eCART is a proprietary machine-learning early warning score (University of Chicago / AgileMD) that predicts clinical deterioration (ICU transfer, cardiac arrest, death) from vitals and labs. The model weights are licensed and cannot be redistributed in this package, so this entry is a catalog placeholder.",
-  "citation": "Churpek MM, et al. Multicenter development and validation of a risk stratification tool for ward patients. Am J Respir Crit Care Med. 2014;190(6):649-55.",
+  "description": "eCART is a proprietary machine-learning early warning score (University of Chicago / AgileMD) that predicts clinical deterioration (ICU transfer, cardiac arrest, death) from vitals and labs. Its commercial model weights are licensed and not public, so this is a catalog placeholder. Note: eCART (the ML product) is distinct from the original CART points score (Churpek 2012, Crit Care Med), whose fixed point table IS published and could be added as a separate reference calculator once the exact table is sourced from the paper.",
+  "citation": "Churpek MM, et al. Multicenter development and validation of a risk stratification tool for ward patients. Am J Respir Crit Care Med. 2014;190(6):649-55. Original CART points score: Churpek MM, et al. Crit Care Med. 2012;40(7):2102-8.",
   "inputs": [],
-  "stub_message": "eCART is proprietary; its weights are not distributed with model-formulary. If your institution licenses eCART, host it by implementing a BaseTool plugin that calls your licensed scoring endpoint — see examples/ecart_plugin.py.",
+  "stub_message": "eCART's commercial weights are not distributed with model-formulary. If your institution licenses eCART, host it by implementing a BaseTool plugin that calls your licensed scoring endpoint — see examples/ecart_plugin.py. For the open, non-proprietary CART points score, add a JSON spec with the table from Churpek 2012.",
   "disclaimer": "Catalog entry only. No scoring logic is included."
 }

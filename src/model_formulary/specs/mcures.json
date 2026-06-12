@@ -5,7 +5,7 @@
   "category": "deterioration",
   "type": "logistic",
   "status": "demo",
-  "description": "Structure of the Michigan Critical Care Utilization and Risk Evaluation System (M-CURES), a logistic model predicting in-hospital deterioration for acute respiratory patients. The coefficients shipped here are ILLUSTRATIVE PLACEHOLDERS for demonstrating the hosting pipeline — they are NOT the published, validated weights. Load validated weights via MODEL_FORMULARY_PATH or the plugin API before any real use.",
+  "description": "Simplified logistic DEMONSTRATION inspired by M-CURES (Michigan model for COVID-19 deterioration). The published, deployed M-CURES is NOT a handful-of-vitals logistic regression: it is an ensemble of classifiers (distributed as models_dict.joblib in github.com/MLD3/M-CURES) applied to a high-dimensional, discretized feature matrix built by a multi-stage preprocessing pipeline. It therefore cannot be faithfully represented as a typed-input JSON spec. The coefficients here are ILLUSTRATIVE PLACEHOLDERS only. To host the genuine model, load the authors' MIT-licensed artifacts via a BaseTool plugin — see examples/mcures_plugin.py — and validate against their sample cohort before any use.",
   "citation": "Kamran F, Tang S, Otles E, et al. Early identification of patients admitted to hospital for covid-19 at risk of clinical deterioration: model development and multisite external validation study. BMJ. 2022;376:e068576.",
   "inputs": [
     { "id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120 },
