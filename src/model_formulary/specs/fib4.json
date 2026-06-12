@@ -1,0 +1,30 @@
+{
+  "id": "fib4",
+  "name": "FIB-4 Index for Liver Fibrosis",
+  "version": "1.0.0",
+  "category": "hepatology",
+  "type": "formula",
+  "status": "reference",
+  "description": "Non-invasive estimate of liver fibrosis using age, AST, ALT, and platelet count.",
+  "citation": "Sterling RK, et al. Development of a simple noninvasive index to predict significant fibrosis in patients with HIV/HCV coinfection. Hepatology. 2006;43(6):1317-25.",
+  "inputs": [
+    { "id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120 },
+    { "id": "ast", "label": "AST", "type": "number", "unit": "U/L", "min": 1, "max": 10000 },
+    { "id": "alt", "label": "ALT", "type": "number", "unit": "U/L", "min": 1, "max": 10000 },
+    { "id": "platelets", "label": "Platelet count", "type": "number", "unit": "×10⁹/L", "min": 1, "max": 2000 }
+  ],
+  "formula": {
+    "steps": [
+      { "var": "fib4", "expr": "age * ast / (platelets * sqrt(alt))" }
+    ],
+    "output": "fib4",
+    "precision": 2
+  },
+  "result": { "unit": "index" },
+  "interpretation": [
+    { "max": 1.44, "risk": "Low", "text": "FIB-4 <1.45: advanced fibrosis effectively excluded (NPV ~90%) in patients <65 years." },
+    { "min": 1.45, "max": 3.25, "risk": "Indeterminate", "text": "FIB-4 1.45–3.25: indeterminate; consider elastography or other testing." },
+    { "min": 3.26, "risk": "High", "text": "FIB-4 >3.25: high probability of advanced fibrosis (PPV ~65%, specificity ~97%)." }
+  ],
+  "disclaimer": "For research and education only. Cutoffs are less reliable in patients <35 or >65 years. Not a medical device and not a substitute for clinical judgment."
+}

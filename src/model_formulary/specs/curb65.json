@@ -1,0 +1,24 @@
+{
+  "id": "curb65",
+  "name": "CURB-65 Score for Pneumonia Severity",
+  "version": "1.0.0",
+  "category": "pulmonology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates mortality of community-acquired pneumonia to guide inpatient vs. outpatient treatment.",
+  "citation": "Lim WS, et al. Defining community acquired pneumonia severity on presentation to hospital: an international derivation and validation study. Thorax. 2003;58(5):377-82.",
+  "inputs": [
+    { "id": "confusion", "label": "Confusion (new disorientation to person, place, or time)", "type": "boolean", "points": 1 },
+    { "id": "bun_elevated", "label": "BUN >19 mg/dL (urea >7 mmol/L)", "type": "boolean", "points": 1 },
+    { "id": "rr_ge30", "label": "Respiratory rate ≥30 breaths/min", "type": "boolean", "points": 1 },
+    { "id": "low_bp", "label": "Systolic BP <90 mmHg or diastolic BP ≤60 mmHg", "type": "boolean", "points": 1 },
+    { "id": "age_ge65", "label": "Age ≥65 years", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 5 },
+  "interpretation": [
+    { "max": 1, "risk": "Low", "text": "0–1 points: low risk (~1.5% 30-day mortality); consider outpatient treatment." },
+    { "min": 2, "max": 2, "risk": "Moderate", "text": "2 points: moderate risk (~9.2% 30-day mortality); consider short inpatient stay or closely supervised outpatient treatment." },
+    { "min": 3, "risk": "High", "text": "3–5 points: high risk (~22% 30-day mortality); hospitalize, consider ICU for scores 4–5." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

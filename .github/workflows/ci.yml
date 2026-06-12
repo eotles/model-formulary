@@ -1,0 +1,26 @@
+name: CI
+
+on:
+  push:
+    branches: ["**"]
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Install package
+        run: pip install -e .[dev]
+      - name: Run Python tests
+        run: python -m pytest -q
+      - name: Bundle specs for the static site
+        run: model-formulary build-site
+      - name: Check JS engine parity with Python engine
+        run: node scripts/parity_check.js

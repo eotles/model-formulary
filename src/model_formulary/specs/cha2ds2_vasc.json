@@ -1,0 +1,35 @@
+{
+  "id": "cha2ds2_vasc",
+  "name": "CHA₂DS₂-VASc Score",
+  "version": "1.0.0",
+  "category": "cardiology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates stroke risk in patients with non-valvular atrial fibrillation to guide anticoagulation decisions.",
+  "citation": "Lip GY, et al. Refining clinical risk stratification for predicting stroke and thromboembolism in atrial fibrillation using a novel risk factor-based approach. Chest. 2010;137(2):263-72.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Age",
+      "type": "select",
+      "options": [
+        { "value": "lt65", "label": "<65 years", "points": 0 },
+        { "value": "65_74", "label": "65–74 years", "points": 1 },
+        { "value": "ge75", "label": "≥75 years", "points": 2 }
+      ]
+    },
+    { "id": "sex_female", "label": "Sex: female", "type": "boolean", "points": 1 },
+    { "id": "chf", "label": "Congestive heart failure / LV dysfunction", "type": "boolean", "points": 1 },
+    { "id": "htn", "label": "Hypertension", "type": "boolean", "points": 1 },
+    { "id": "stroke_tia_te", "label": "Prior stroke, TIA, or thromboembolism", "type": "boolean", "points": 2 },
+    { "id": "vascular_disease", "label": "Vascular disease (prior MI, PAD, or aortic plaque)", "type": "boolean", "points": 1 },
+    { "id": "diabetes", "label": "Diabetes mellitus", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 9 },
+  "interpretation": [
+    { "min": 0, "max": 0, "risk": "Low", "text": "0 points: low annual stroke risk. Anticoagulation generally not recommended (score 0 in men, 1 in women is considered low risk)." },
+    { "min": 1, "max": 1, "risk": "Low–moderate", "text": "1 point: anticoagulation may be considered in men; a single point for female sex alone does not warrant anticoagulation." },
+    { "min": 2, "risk": "Moderate–high", "text": "≥2 points: elevated annual stroke risk; oral anticoagulation is generally recommended per guidelines." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

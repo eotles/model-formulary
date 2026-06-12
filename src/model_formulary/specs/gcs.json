@@ -1,0 +1,55 @@
+{
+  "id": "gcs",
+  "name": "Glasgow Coma Scale",
+  "version": "1.0.0",
+  "category": "neurology",
+  "type": "points",
+  "status": "reference",
+  "description": "Assesses level of consciousness via eye, verbal, and motor responses.",
+  "citation": "Teasdale G, Jennett B. Assessment of coma and impaired consciousness: a practical scale. Lancet. 1974;2(7872):81-4.",
+  "inputs": [
+    {
+      "id": "eye",
+      "label": "Best eye response",
+      "type": "select",
+      "options": [
+        { "value": "spontaneous", "label": "Opens spontaneously", "points": 4 },
+        { "value": "to_voice", "label": "Opens to verbal command", "points": 3 },
+        { "value": "to_pain", "label": "Opens to pain", "points": 2 },
+        { "value": "none", "label": "No eye opening", "points": 1 }
+      ]
+    },
+    {
+      "id": "verbal",
+      "label": "Best verbal response",
+      "type": "select",
+      "options": [
+        { "value": "oriented", "label": "Oriented", "points": 5 },
+        { "value": "confused", "label": "Confused conversation", "points": 4 },
+        { "value": "inappropriate", "label": "Inappropriate words", "points": 3 },
+        { "value": "incomprehensible", "label": "Incomprehensible sounds", "points": 2 },
+        { "value": "none", "label": "No verbal response", "points": 1 }
+      ]
+    },
+    {
+      "id": "motor",
+      "label": "Best motor response",
+      "type": "select",
+      "options": [
+        { "value": "obeys", "label": "Obeys commands", "points": 6 },
+        { "value": "localizes", "label": "Localizes pain", "points": 5 },
+        { "value": "withdraws", "label": "Withdraws from pain", "points": 4 },
+        { "value": "flexion", "label": "Abnormal flexion (decorticate)", "points": 3 },
+        { "value": "extension", "label": "Extension (decerebrate)", "points": 2 },
+        { "value": "none", "label": "No motor response", "points": 1 }
+      ]
+    }
+  ],
+  "result": { "unit": "points", "min": 3, "max": 15 },
+  "interpretation": [
+    { "max": 8, "risk": "Severe", "text": "GCS 3–8: severe brain injury; consider airway protection." },
+    { "min": 9, "max": 12, "risk": "Moderate", "text": "GCS 9–12: moderate brain injury." },
+    { "min": 13, "risk": "Mild", "text": "GCS 13–15: mild brain injury." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

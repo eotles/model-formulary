@@ -1,0 +1,69 @@
+{
+  "id": "child_pugh",
+  "name": "Child-Pugh Score for Cirrhosis Severity",
+  "version": "1.0.0",
+  "category": "hepatology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates severity and prognosis of cirrhosis.",
+  "citation": "Pugh RN, et al. Transection of the oesophagus for bleeding oesophageal varices. Br J Surg. 1973;60(8):646-9.",
+  "inputs": [
+    {
+      "id": "bilirubin",
+      "label": "Total bilirubin",
+      "type": "select",
+      "options": [
+        { "value": "lt2", "label": "<2 mg/dL", "points": 1 },
+        { "value": "2_3", "label": "2–3 mg/dL", "points": 2 },
+        { "value": "gt3", "label": ">3 mg/dL", "points": 3 }
+      ]
+    },
+    {
+      "id": "albumin",
+      "label": "Albumin",
+      "type": "select",
+      "options": [
+        { "value": "gt3_5", "label": ">3.5 g/dL", "points": 1 },
+        { "value": "2_8_3_5", "label": "2.8–3.5 g/dL", "points": 2 },
+        { "value": "lt2_8", "label": "<2.8 g/dL", "points": 3 }
+      ]
+    },
+    {
+      "id": "inr",
+      "label": "INR",
+      "type": "select",
+      "options": [
+        { "value": "lt1_7", "label": "<1.7", "points": 1 },
+        { "value": "1_7_2_3", "label": "1.7–2.3", "points": 2 },
+        { "value": "gt2_3", "label": ">2.3", "points": 3 }
+      ]
+    },
+    {
+      "id": "ascites",
+      "label": "Ascites",
+      "type": "select",
+      "options": [
+        { "value": "none", "label": "Absent", "points": 1 },
+        { "value": "slight", "label": "Slight (diuretic-responsive)", "points": 2 },
+        { "value": "moderate", "label": "Moderate or refractory", "points": 3 }
+      ]
+    },
+    {
+      "id": "encephalopathy",
+      "label": "Hepatic encephalopathy",
+      "type": "select",
+      "options": [
+        { "value": "none", "label": "None", "points": 1 },
+        { "value": "grade_1_2", "label": "Grade 1–2 (or suppressed with medication)", "points": 2 },
+        { "value": "grade_3_4", "label": "Grade 3–4 (or refractory)", "points": 3 }
+      ]
+    }
+  ],
+  "result": { "unit": "points", "min": 5, "max": 15 },
+  "interpretation": [
+    { "max": 6, "risk": "Class A", "text": "5–6 points: Child class A; well-compensated disease (~100% 1-year survival)." },
+    { "min": 7, "max": 9, "risk": "Class B", "text": "7–9 points: Child class B; significant functional compromise (~80% 1-year survival)." },
+    { "min": 10, "risk": "Class C", "text": "10–15 points: Child class C; decompensated disease (~45% 1-year survival)." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

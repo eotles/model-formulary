@@ -1,0 +1,35 @@
+{
+  "id": "centor",
+  "name": "Centor Score (Modified/McIsaac) for Strep Pharyngitis",
+  "version": "1.0.0",
+  "category": "infectious_disease",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates probability of group A streptococcal pharyngitis and guides testing/treatment.",
+  "citation": "McIsaac WJ, et al. A clinical score to reduce unnecessary antibiotic use in patients with sore throat. CMAJ. 1998;158(1):75-83.",
+  "inputs": [
+    {
+      "id": "age",
+      "label": "Age",
+      "type": "select",
+      "options": [
+        { "value": "3_14", "label": "3–14 years", "points": 1 },
+        { "value": "15_44", "label": "15–44 years", "points": 0 },
+        { "value": "ge45", "label": "≥45 years", "points": -1 }
+      ]
+    },
+    { "id": "exudate", "label": "Tonsillar exudate or swelling", "type": "boolean", "points": 1 },
+    { "id": "tender_nodes", "label": "Tender/swollen anterior cervical lymph nodes", "type": "boolean", "points": 1 },
+    { "id": "fever", "label": "Temperature >38°C (100.4°F)", "type": "boolean", "points": 1 },
+    { "id": "no_cough", "label": "Absence of cough", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": -1, "max": 5 },
+  "interpretation": [
+    { "max": 0, "risk": "Very low", "text": "≤0 points: 1–2.5% probability of strep; no testing or antibiotics indicated." },
+    { "min": 1, "max": 1, "risk": "Low", "text": "1 point: 5–10% probability; no testing generally needed." },
+    { "min": 2, "max": 2, "risk": "Moderate", "text": "2 points: 11–17% probability; rapid antigen test and/or culture." },
+    { "min": 3, "max": 3, "risk": "Moderate–high", "text": "3 points: 28–35% probability; rapid antigen test and/or culture." },
+    { "min": 4, "risk": "High", "text": "≥4 points: ~50% probability; consider rapid testing and/or empiric antibiotics." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

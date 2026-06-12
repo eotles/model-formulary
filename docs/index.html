@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Model Formulary</title>
+  <meta name="description" content="A formulary of clinical decision support tools and predictive models. For research and education only." />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#/">
+      <span class="brand-mark">⚕</span>
+      <span class="brand-name">Model Formulary</span>
+    </a>
+    <nav>
+      <a href="https://github.com/eotles/model-formulary" target="_blank" rel="noopener">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="global-banner">
+    For research and education only. Not a medical device and not a substitute for clinical judgment.
+  </div>
+
+  <main id="app">
+    <p class="loading">Loading formulary…</p>
+  </main>
+
+  <footer class="site-footer">
+    <p>
+      Every calculator on this site is defined by a JSON spec evaluated by the same engine as the
+      <a href="https://github.com/eotles/model-formulary" target="_blank" rel="noopener">model-formulary</a>
+      Python package — use it programmatically or as an MCP server.
+    </p>
+  </footer>
+
+  <script src="engine.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

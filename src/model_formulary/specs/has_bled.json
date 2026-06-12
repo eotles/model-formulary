@@ -1,0 +1,28 @@
+{
+  "id": "has_bled",
+  "name": "HAS-BLED Score",
+  "version": "1.0.0",
+  "category": "cardiology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates 1-year risk of major bleeding for patients with atrial fibrillation on anticoagulation.",
+  "citation": "Pisters R, et al. A novel user-friendly score (HAS-BLED) to assess 1-year risk of major bleeding in patients with atrial fibrillation. Chest. 2010;138(5):1093-100.",
+  "inputs": [
+    { "id": "htn", "label": "Hypertension (uncontrolled, SBP >160 mmHg)", "type": "boolean", "points": 1 },
+    { "id": "renal_disease", "label": "Abnormal renal function (dialysis, transplant, Cr >2.26 mg/dL)", "type": "boolean", "points": 1 },
+    { "id": "liver_disease", "label": "Abnormal liver function (cirrhosis, bilirubin >2× normal with AST/ALT/ALP >3× normal)", "type": "boolean", "points": 1 },
+    { "id": "stroke", "label": "Prior stroke", "type": "boolean", "points": 1 },
+    { "id": "bleeding", "label": "Prior major bleeding or predisposition to bleeding", "type": "boolean", "points": 1 },
+    { "id": "labile_inr", "label": "Labile INR (TTR <60%)", "type": "boolean", "points": 1 },
+    { "id": "elderly", "label": "Age >65 years", "type": "boolean", "points": 1 },
+    { "id": "drugs", "label": "Medications predisposing to bleeding (antiplatelets, NSAIDs)", "type": "boolean", "points": 1 },
+    { "id": "alcohol", "label": "Alcohol use (≥8 drinks/week)", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 9 },
+  "interpretation": [
+    { "min": 0, "max": 1, "risk": "Low", "text": "0–1 points: relatively low risk of major bleeding; anticoagulation should be considered." },
+    { "min": 2, "max": 2, "risk": "Moderate", "text": "2 points: moderate bleeding risk; anticoagulation can be considered with closer monitoring." },
+    { "min": 3, "risk": "High", "text": "≥3 points: high bleeding risk; address modifiable risk factors and review regularly. A high score is not an absolute contraindication to anticoagulation." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

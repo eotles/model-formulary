@@ -1,0 +1,29 @@
+{
+  "id": "wells_dvt",
+  "name": "Wells' Criteria for DVT",
+  "version": "1.0.0",
+  "category": "hematology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates pretest probability of deep vein thrombosis.",
+  "citation": "Wells PS, et al. Evaluation of D-dimer in the diagnosis of suspected deep-vein thrombosis. N Engl J Med. 2003;349(13):1227-35.",
+  "inputs": [
+    { "id": "active_cancer", "label": "Active cancer (treatment within 6 months, or palliative)", "type": "boolean", "points": 1 },
+    { "id": "paralysis", "label": "Paralysis, paresis, or recent cast immobilization of lower extremity", "type": "boolean", "points": 1 },
+    { "id": "bedridden", "label": "Recently bedridden ≥3 days or major surgery within 12 weeks", "type": "boolean", "points": 1 },
+    { "id": "tenderness", "label": "Localized tenderness along the deep venous system", "type": "boolean", "points": 1 },
+    { "id": "entire_leg_swollen", "label": "Entire leg swollen", "type": "boolean", "points": 1 },
+    { "id": "calf_swelling", "label": "Calf swelling >3 cm compared to asymptomatic leg", "type": "boolean", "points": 1 },
+    { "id": "pitting_edema", "label": "Pitting edema confined to symptomatic leg", "type": "boolean", "points": 1 },
+    { "id": "collateral_veins", "label": "Collateral superficial veins (non-varicose)", "type": "boolean", "points": 1 },
+    { "id": "previous_dvt", "label": "Previously documented DVT", "type": "boolean", "points": 1 },
+    { "id": "alternative_diagnosis", "label": "Alternative diagnosis at least as likely as DVT", "type": "boolean", "points": -2 }
+  ],
+  "result": { "unit": "points", "min": -2, "max": 9 },
+  "interpretation": [
+    { "max": 0, "risk": "Low", "text": "≤0 points: low probability (~5% DVT prevalence). A negative D-dimer effectively rules out DVT." },
+    { "min": 1, "max": 2, "risk": "Moderate", "text": "1–2 points: moderate probability (~17% prevalence). D-dimer or ultrasound recommended." },
+    { "min": 3, "risk": "High", "text": "≥3 points: high probability (~17–53% prevalence). Proceed to ultrasound." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

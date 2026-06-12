@@ -1,0 +1,34 @@
+{
+  "id": "mcures",
+  "name": "MCURES — In-Hospital Deterioration Model (DEMO)",
+  "version": "0.1.0-demo",
+  "category": "deterioration",
+  "type": "logistic",
+  "status": "demo",
+  "description": "Structure of the Michigan Critical Care Utilization and Risk Evaluation System (M-CURES), a logistic model predicting in-hospital deterioration for acute respiratory patients. The coefficients shipped here are ILLUSTRATIVE PLACEHOLDERS for demonstrating the hosting pipeline — they are NOT the published, validated weights. Load validated weights via MODEL_FORMULARY_PATH or the plugin API before any real use.",
+  "citation": "Kamran F, Tang S, Otles E, et al. Early identification of patients admitted to hospital for covid-19 at risk of clinical deterioration: model development and multisite external validation study. BMJ. 2022;376:e068576.",
+  "inputs": [
+    { "id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120 },
+    { "id": "respiratory_rate", "label": "Respiratory rate", "type": "number", "unit": "breaths/min", "min": 4, "max": 80 },
+    { "id": "spo2", "label": "Oxygen saturation", "type": "number", "unit": "%", "min": 50, "max": 100 },
+    { "id": "heart_rate", "label": "Heart rate", "type": "number", "unit": "bpm", "min": 20, "max": 250 },
+    { "id": "supplemental_o2", "label": "On supplemental oxygen", "type": "boolean" }
+  ],
+  "logistic": {
+    "intercept": -2.0,
+    "coefficients": {
+      "age": 0.02,
+      "respiratory_rate": 0.08,
+      "spo2": -0.06,
+      "heart_rate": 0.01,
+      "supplemental_o2": 1.0
+    }
+  },
+  "result": { "unit": "probability" },
+  "interpretation": [
+    { "max": 0.1, "risk": "Lower (demo)", "text": "Demo output only — thresholds must be locally calibrated against validated weights." },
+    { "min": 0.1, "max": 0.3, "risk": "Intermediate (demo)", "text": "Demo output only — thresholds must be locally calibrated against validated weights." },
+    { "min": 0.3, "risk": "Higher (demo)", "text": "Demo output only — thresholds must be locally calibrated against validated weights." }
+  ],
+  "disclaimer": "DEMO COEFFICIENTS — NOT the published M-CURES model. For research, education, and pipeline demonstration only. Never use for clinical decisions."
+}

@@ -1,0 +1,21 @@
+{
+  "id": "qsofa",
+  "name": "qSOFA Score for Sepsis",
+  "version": "1.0.0",
+  "category": "critical_care",
+  "type": "points",
+  "status": "reference",
+  "description": "Quick Sequential Organ Failure Assessment: identifies patients with suspected infection at higher risk of poor outcome outside the ICU.",
+  "citation": "Singer M, et al. The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3). JAMA. 2016;315(8):801-10.",
+  "inputs": [
+    { "id": "rr_ge22", "label": "Respiratory rate ≥22 breaths/min", "type": "boolean", "points": 1 },
+    { "id": "altered_mentation", "label": "Altered mentation (GCS <15)", "type": "boolean", "points": 1 },
+    { "id": "sbp_le100", "label": "Systolic BP ≤100 mmHg", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 3 },
+  "interpretation": [
+    { "max": 1, "risk": "Low", "text": "0–1 points: lower risk, but qSOFA alone should not delay sepsis workup if suspicion is high." },
+    { "min": 2, "risk": "High", "text": "≥2 points: associated with 3- to 14-fold increase in in-hospital mortality; assess for organ dysfunction and consider sepsis management." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

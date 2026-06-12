@@ -1,0 +1,26 @@
+{
+  "id": "perc",
+  "name": "PERC Rule for Pulmonary Embolism",
+  "version": "1.0.0",
+  "category": "pulmonology",
+  "type": "points",
+  "status": "reference",
+  "description": "Pulmonary Embolism Rule-out Criteria: rules out PE without further testing in low-risk patients when all 8 criteria are absent.",
+  "citation": "Kline JA, et al. Clinical criteria to prevent unnecessary diagnostic testing in emergency department patients with suspected pulmonary embolism. J Thromb Haemost. 2004;2(8):1247-55.",
+  "inputs": [
+    { "id": "age_ge50", "label": "Age ≥50 years", "type": "boolean", "points": 1 },
+    { "id": "hr_ge100", "label": "Heart rate ≥100 bpm", "type": "boolean", "points": 1 },
+    { "id": "sao2_lt95", "label": "O₂ saturation on room air <95%", "type": "boolean", "points": 1 },
+    { "id": "leg_swelling", "label": "Unilateral leg swelling", "type": "boolean", "points": 1 },
+    { "id": "hemoptysis", "label": "Hemoptysis", "type": "boolean", "points": 1 },
+    { "id": "recent_surgery_trauma", "label": "Recent surgery or trauma (within 4 weeks, requiring general anesthesia)", "type": "boolean", "points": 1 },
+    { "id": "prior_pe_dvt", "label": "Prior PE or DVT", "type": "boolean", "points": 1 },
+    { "id": "hormone_use", "label": "Hormone use (oral contraceptives, HRT, or estrogen)", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "criteria present", "min": 0, "max": 8 },
+  "interpretation": [
+    { "max": 0, "risk": "PERC negative", "text": "0 criteria: if clinician's pretest probability is <15%, PE is effectively ruled out (<2% chance) and no further workup is indicated." },
+    { "min": 1, "risk": "PERC positive", "text": "≥1 criterion present: the PERC rule cannot rule out PE; proceed with further risk stratification (e.g., Wells' criteria, D-dimer)." }
+  ],
+  "disclaimer": "For research and education only. Only applicable when pretest probability of PE is low (<15%). Not a medical device and not a substitute for clinical judgment."
+}

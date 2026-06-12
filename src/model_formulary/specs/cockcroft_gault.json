@@ -1,0 +1,32 @@
+{
+  "id": "cockcroft_gault",
+  "name": "Creatinine Clearance (Cockcroft-Gault)",
+  "version": "1.0.0",
+  "category": "nephrology",
+  "type": "formula",
+  "status": "reference",
+  "description": "Estimates creatinine clearance for renal dosing of medications.",
+  "citation": "Cockcroft DW, Gault MH. Prediction of creatinine clearance from serum creatinine. Nephron. 1976;16(1):31-41.",
+  "inputs": [
+    { "id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120 },
+    { "id": "weight", "label": "Weight", "type": "number", "unit": "kg", "min": 10, "max": 500 },
+    { "id": "creatinine", "label": "Serum creatinine", "type": "number", "unit": "mg/dL", "min": 0.1, "max": 40 },
+    { "id": "sex_female", "label": "Sex: female", "type": "boolean" }
+  ],
+  "formula": {
+    "steps": [
+      { "var": "crcl", "expr": "(140 - age) * weight * where(sex_female, 0.85, 1) / (72 * creatinine)" }
+    ],
+    "output": "crcl",
+    "precision": 1
+  },
+  "result": { "unit": "mL/min" },
+  "interpretation": [
+    { "min": 90, "risk": "Normal", "text": "CrCl ≥90 mL/min: normal clearance." },
+    { "min": 60, "max": 89.99, "risk": "Mildly reduced", "text": "CrCl 60–89 mL/min: mild reduction." },
+    { "min": 30, "max": 59.99, "risk": "Moderately reduced", "text": "CrCl 30–59 mL/min: moderate reduction; many drugs require dose adjustment." },
+    { "min": 15, "max": 29.99, "risk": "Severely reduced", "text": "CrCl 15–29 mL/min: severe reduction." },
+    { "max": 14.99, "risk": "Kidney failure", "text": "CrCl <15 mL/min: kidney failure range." }
+  ],
+  "disclaimer": "For research and education only. Uses actual body weight; consider ideal/adjusted body weight in obesity. Not a medical device and not a substitute for clinical judgment."
+}

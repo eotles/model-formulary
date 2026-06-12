@@ -1,0 +1,69 @@
+{
+  "id": "apgar",
+  "name": "APGAR Score",
+  "version": "1.0.0",
+  "category": "pediatrics",
+  "type": "points",
+  "status": "reference",
+  "description": "Assesses newborn status at 1 and 5 minutes after birth.",
+  "citation": "Apgar V. A proposal for a new method of evaluation of the newborn infant. Curr Res Anesth Analg. 1953;32(4):260-7.",
+  "inputs": [
+    {
+      "id": "appearance",
+      "label": "Appearance (skin color)",
+      "type": "select",
+      "options": [
+        { "value": "pink", "label": "Completely pink", "points": 2 },
+        { "value": "acrocyanotic", "label": "Body pink, extremities blue", "points": 1 },
+        { "value": "blue_pale", "label": "Blue or pale all over", "points": 0 }
+      ]
+    },
+    {
+      "id": "pulse",
+      "label": "Pulse",
+      "type": "select",
+      "options": [
+        { "value": "ge100", "label": "≥100 bpm", "points": 2 },
+        { "value": "lt100", "label": "<100 bpm", "points": 1 },
+        { "value": "absent", "label": "Absent", "points": 0 }
+      ]
+    },
+    {
+      "id": "grimace",
+      "label": "Grimace (reflex irritability)",
+      "type": "select",
+      "options": [
+        { "value": "cries", "label": "Cries and pulls away on stimulation", "points": 2 },
+        { "value": "grimaces", "label": "Grimaces or weak cry", "points": 1 },
+        { "value": "none", "label": "No response to stimulation", "points": 0 }
+      ]
+    },
+    {
+      "id": "activity",
+      "label": "Activity (muscle tone)",
+      "type": "select",
+      "options": [
+        { "value": "active", "label": "Active motion", "points": 2 },
+        { "value": "some_flexion", "label": "Some flexion of arms and legs", "points": 1 },
+        { "value": "limp", "label": "Limp", "points": 0 }
+      ]
+    },
+    {
+      "id": "respiration",
+      "label": "Respiration",
+      "type": "select",
+      "options": [
+        { "value": "strong_cry", "label": "Strong cry", "points": 2 },
+        { "value": "slow_irregular", "label": "Slow or irregular breathing", "points": 1 },
+        { "value": "absent", "label": "Absent", "points": 0 }
+      ]
+    }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 10 },
+  "interpretation": [
+    { "max": 3, "risk": "Low score", "text": "0–3: critically low; immediate resuscitative measures indicated." },
+    { "min": 4, "max": 6, "risk": "Moderately abnormal", "text": "4–6: moderately abnormal; may require intervention and re-assessment." },
+    { "min": 7, "risk": "Reassuring", "text": "7–10: reassuring newborn status." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

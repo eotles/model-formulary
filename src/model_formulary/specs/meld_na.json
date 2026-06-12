@@ -1,0 +1,38 @@
+{
+  "id": "meld_na",
+  "name": "MELD-Na Score",
+  "version": "1.0.0",
+  "category": "hepatology",
+  "type": "formula",
+  "status": "reference",
+  "description": "Model for End-Stage Liver Disease with sodium: quantifies end-stage liver disease severity for transplant allocation (UNOS, January 2016 formulation).",
+  "citation": "Kim WR, et al. Hyponatremia and mortality among patients on the liver-transplant waiting list. N Engl J Med. 2008;359(10):1018-26.",
+  "inputs": [
+    { "id": "creatinine", "label": "Creatinine", "type": "number", "unit": "mg/dL", "min": 0.1, "max": 40 },
+    { "id": "bilirubin", "label": "Total bilirubin", "type": "number", "unit": "mg/dL", "min": 0.1, "max": 100 },
+    { "id": "inr", "label": "INR", "type": "number", "min": 0.5, "max": 30 },
+    { "id": "sodium", "label": "Sodium", "type": "number", "unit": "mmol/L", "min": 100, "max": 180 },
+    { "id": "dialysis", "label": "Dialysis at least twice in past week (or 24h CVVHD)", "type": "boolean" }
+  ],
+  "formula": {
+    "steps": [
+      { "var": "cr", "expr": "min(max(where(dialysis, 4, creatinine), 1), 4)" },
+      { "var": "bili", "expr": "max(bilirubin, 1)" },
+      { "var": "inr_c", "expr": "max(inr, 1)" },
+      { "var": "na", "expr": "min(max(sodium, 125), 137)" },
+      { "var": "meld_i", "expr": "round(10 * (0.957 * ln(cr) + 0.378 * ln(bili) + 1.120 * ln(inr_c) + 0.643))" },
+      { "var": "meld", "expr": "where(meld_i > 11, meld_i + 1.32 * (137 - na) - 0.033 * meld_i * (137 - na), meld_i)" },
+      { "var": "score", "expr": "min(max(round(meld), 6), 40)" }
+    ],
+    "output": "score",
+    "precision": 0
+  },
+  "result": { "unit": "points", "min": 6, "max": 40 },
+  "interpretation": [
+    { "max": 9, "risk": "Low", "text": "MELD-Na 6–9: ~1.9% estimated 90-day mortality." },
+    { "min": 10, "max": 19, "risk": "Moderate", "text": "MELD-Na 10–19: ~6% estimated 90-day mortality." },
+    { "min": 20, "max": 29, "risk": "High", "text": "MELD-Na 20–29: ~20% estimated 90-day mortality." },
+    { "min": 30, "risk": "Very high", "text": "MELD-Na 30–40: >50% estimated 90-day mortality; transplant priority." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

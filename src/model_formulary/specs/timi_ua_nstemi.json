@@ -1,0 +1,29 @@
+{
+  "id": "timi_ua_nstemi",
+  "name": "TIMI Risk Score for UA/NSTEMI",
+  "version": "1.0.0",
+  "category": "cardiology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates 14-day risk of all-cause mortality, new/recurrent MI, or severe recurrent ischemia requiring urgent revascularization in unstable angina/NSTEMI.",
+  "citation": "Antman EM, et al. The TIMI risk score for unstable angina/non-ST elevation MI. JAMA. 2000;284(7):835-42.",
+  "inputs": [
+    { "id": "age_ge65", "label": "Age ≥65 years", "type": "boolean", "points": 1 },
+    { "id": "cad_risk_factors", "label": "≥3 CAD risk factors (family history, HTN, hypercholesterolemia, DM, active smoker)", "type": "boolean", "points": 1 },
+    { "id": "known_cad", "label": "Known CAD (stenosis ≥50%)", "type": "boolean", "points": 1 },
+    { "id": "aspirin_use", "label": "Aspirin use in past 7 days", "type": "boolean", "points": 1 },
+    { "id": "severe_angina", "label": "Severe angina (≥2 episodes in 24 hours)", "type": "boolean", "points": 1 },
+    { "id": "st_changes", "label": "ECG ST changes ≥0.5 mm", "type": "boolean", "points": 1 },
+    { "id": "positive_marker", "label": "Positive cardiac marker", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 7 },
+  "interpretation": [
+    { "max": 1, "risk": "Low", "text": "0–1 points: ~4.7% 14-day risk of adverse cardiac event." },
+    { "min": 2, "max": 2, "risk": "Low–moderate", "text": "2 points: ~8.3% risk." },
+    { "min": 3, "max": 3, "risk": "Moderate", "text": "3 points: ~13.2% risk." },
+    { "min": 4, "max": 4, "risk": "Moderate–high", "text": "4 points: ~19.9% risk." },
+    { "min": 5, "max": 5, "risk": "High", "text": "5 points: ~26.2% risk." },
+    { "min": 6, "risk": "Very high", "text": "6–7 points: ~40.9% risk; early invasive management generally indicated." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

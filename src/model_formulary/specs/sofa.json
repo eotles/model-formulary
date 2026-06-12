@@ -1,0 +1,93 @@
+{
+  "id": "sofa",
+  "name": "SOFA Score",
+  "version": "1.0.0",
+  "category": "critical_care",
+  "type": "points",
+  "status": "reference",
+  "description": "Sequential Organ Failure Assessment: quantifies organ dysfunction across six systems in ICU patients.",
+  "citation": "Vincent JL, et al. The SOFA (Sepsis-related Organ Failure Assessment) score to describe organ dysfunction/failure. Intensive Care Med. 1996;22(7):707-10.",
+  "inputs": [
+    {
+      "id": "respiration",
+      "label": "Respiration: PaO₂/FiO₂ ratio (mmHg)",
+      "type": "select",
+      "options": [
+        { "value": "ge400", "label": "≥400", "points": 0 },
+        { "value": "300_399", "label": "300–399", "points": 1 },
+        { "value": "200_299", "label": "200–299", "points": 2 },
+        { "value": "100_199_support", "label": "100–199 with respiratory support", "points": 3 },
+        { "value": "lt100_support", "label": "<100 with respiratory support", "points": 4 }
+      ]
+    },
+    {
+      "id": "coagulation",
+      "label": "Coagulation: platelets (×10³/µL)",
+      "type": "select",
+      "options": [
+        { "value": "ge150", "label": "≥150", "points": 0 },
+        { "value": "100_149", "label": "100–149", "points": 1 },
+        { "value": "50_99", "label": "50–99", "points": 2 },
+        { "value": "20_49", "label": "20–49", "points": 3 },
+        { "value": "lt20", "label": "<20", "points": 4 }
+      ]
+    },
+    {
+      "id": "liver",
+      "label": "Liver: bilirubin (mg/dL)",
+      "type": "select",
+      "options": [
+        { "value": "lt1_2", "label": "<1.2", "points": 0 },
+        { "value": "1_2_1_9", "label": "1.2–1.9", "points": 1 },
+        { "value": "2_0_5_9", "label": "2.0–5.9", "points": 2 },
+        { "value": "6_0_11_9", "label": "6.0–11.9", "points": 3 },
+        { "value": "ge12", "label": "≥12.0", "points": 4 }
+      ]
+    },
+    {
+      "id": "cardiovascular",
+      "label": "Cardiovascular: hypotension / vasopressors",
+      "type": "select",
+      "options": [
+        { "value": "map_ge70", "label": "MAP ≥70 mmHg", "points": 0 },
+        { "value": "map_lt70", "label": "MAP <70 mmHg", "points": 1 },
+        { "value": "dopa_le5", "label": "Dopamine ≤5 or dobutamine (any dose)", "points": 2 },
+        { "value": "dopa_gt5", "label": "Dopamine >5, epinephrine ≤0.1, or norepinephrine ≤0.1", "points": 3 },
+        { "value": "dopa_gt15", "label": "Dopamine >15, epinephrine >0.1, or norepinephrine >0.1", "points": 4 }
+      ],
+      "help": "Catecholamine doses in µg/kg/min for at least 1 hour."
+    },
+    {
+      "id": "cns",
+      "label": "Central nervous system: Glasgow Coma Scale",
+      "type": "select",
+      "options": [
+        { "value": "15", "label": "15", "points": 0 },
+        { "value": "13_14", "label": "13–14", "points": 1 },
+        { "value": "10_12", "label": "10–12", "points": 2 },
+        { "value": "6_9", "label": "6–9", "points": 3 },
+        { "value": "lt6", "label": "<6", "points": 4 }
+      ]
+    },
+    {
+      "id": "renal",
+      "label": "Renal: creatinine (mg/dL) or urine output",
+      "type": "select",
+      "options": [
+        { "value": "lt1_2", "label": "<1.2", "points": 0 },
+        { "value": "1_2_1_9", "label": "1.2–1.9", "points": 1 },
+        { "value": "2_0_3_4", "label": "2.0–3.4", "points": 2 },
+        { "value": "3_5_4_9", "label": "3.5–4.9 or urine output <500 mL/day", "points": 3 },
+        { "value": "ge5", "label": "≥5.0 or urine output <200 mL/day", "points": 4 }
+      ]
+    }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 24 },
+  "interpretation": [
+    { "max": 1, "risk": "Low", "text": "0–1 points: estimated mortality <10%." },
+    { "min": 2, "max": 7, "risk": "Moderate", "text": "2–7 points: a score ≥2 with infection meets Sepsis-3 criteria for sepsis; mortality rises with score." },
+    { "min": 8, "max": 11, "risk": "High", "text": "8–11 points: substantial organ dysfunction; estimated mortality roughly 20–50%." },
+    { "min": 12, "risk": "Very high", "text": "≥12 points: severe multi-organ failure; estimated mortality >50%." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

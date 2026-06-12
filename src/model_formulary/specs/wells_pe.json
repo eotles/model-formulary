@@ -1,0 +1,26 @@
+{
+  "id": "wells_pe",
+  "name": "Wells' Criteria for Pulmonary Embolism",
+  "version": "1.0.0",
+  "category": "pulmonology",
+  "type": "points",
+  "status": "reference",
+  "description": "Estimates pretest probability of pulmonary embolism.",
+  "citation": "Wells PS, et al. Derivation of a simple clinical model to categorize patients probability of pulmonary embolism. Thromb Haemost. 2000;83(3):416-20.",
+  "inputs": [
+    { "id": "dvt_signs", "label": "Clinical signs and symptoms of DVT", "type": "boolean", "points": 3 },
+    { "id": "pe_most_likely", "label": "PE is the #1 diagnosis, or equally likely", "type": "boolean", "points": 3 },
+    { "id": "tachycardia", "label": "Heart rate >100 bpm", "type": "boolean", "points": 1.5 },
+    { "id": "immobilization", "label": "Immobilization ≥3 days or surgery in previous 4 weeks", "type": "boolean", "points": 1.5 },
+    { "id": "previous_pe_dvt", "label": "Previous objectively diagnosed PE or DVT", "type": "boolean", "points": 1.5 },
+    { "id": "hemoptysis", "label": "Hemoptysis", "type": "boolean", "points": 1 },
+    { "id": "malignancy", "label": "Malignancy (treatment within 6 months or palliative)", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 12.5 },
+  "interpretation": [
+    { "max": 1.5, "risk": "Low", "text": "<2 points: low probability (~1.3% PE incidence). Consider PERC rule or D-dimer." },
+    { "min": 2, "max": 6, "risk": "Moderate", "text": "2–6 points: moderate probability (~16% incidence). D-dimer testing recommended; two-tier model classifies ≤4 as 'PE unlikely'." },
+    { "min": 6.5, "risk": "High", "text": ">6 points: high probability (~38% incidence). Proceed to CT pulmonary angiography." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

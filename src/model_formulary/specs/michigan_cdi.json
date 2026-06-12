@@ -1,0 +1,36 @@
+{
+  "id": "michigan_cdi",
+  "name": "Michigan CDI Risk Model (DEMO)",
+  "version": "0.1.0-demo",
+  "category": "infectious_disease",
+  "type": "logistic",
+  "status": "demo",
+  "description": "Structure of a hospital-onset Clostridioides difficile infection (CDI) risk model in the style of the University of Michigan / Wiens lab facility-specific models. The coefficients shipped here are ILLUSTRATIVE PLACEHOLDERS for demonstrating the hosting pipeline — facility-specific CDI models must be trained and validated on local data. Load real weights via MODEL_FORMULARY_PATH or the plugin API.",
+  "citation": "Oh J, Makar M, Fusco C, et al. A generalizable, data-driven approach to predict daily risk of Clostridium difficile infection at two large academic health centers. Infect Control Hosp Epidemiol. 2018;39(4):425-433.",
+  "inputs": [
+    { "id": "age", "label": "Age", "type": "number", "unit": "years", "min": 18, "max": 120 },
+    { "id": "prior_antibiotics", "label": "High-risk antibiotics in past 30 days", "type": "boolean" },
+    { "id": "ppi_use", "label": "Proton pump inhibitor use", "type": "boolean" },
+    { "id": "prior_hospitalization", "label": "Hospitalization in past 90 days", "type": "boolean" },
+    { "id": "prior_cdi", "label": "Prior CDI episode", "type": "boolean" },
+    { "id": "albumin", "label": "Serum albumin", "type": "number", "unit": "g/dL", "min": 0.5, "max": 7 }
+  ],
+  "logistic": {
+    "intercept": -5.0,
+    "coefficients": {
+      "age": 0.02,
+      "prior_antibiotics": 1.2,
+      "ppi_use": 0.4,
+      "prior_hospitalization": 0.6,
+      "prior_cdi": 1.5,
+      "albumin": -0.5
+    }
+  },
+  "result": { "unit": "probability" },
+  "interpretation": [
+    { "max": 0.01, "risk": "Lower (demo)", "text": "Demo output only — facility-specific models require local training, validation, and calibration." },
+    { "min": 0.01, "max": 0.05, "risk": "Intermediate (demo)", "text": "Demo output only — facility-specific models require local training, validation, and calibration." },
+    { "min": 0.05, "risk": "Higher (demo)", "text": "Demo output only — facility-specific models require local training, validation, and calibration." }
+  ],
+  "disclaimer": "DEMO COEFFICIENTS — NOT a validated CDI model. For research, education, and pipeline demonstration only. Never use for clinical decisions."
+}

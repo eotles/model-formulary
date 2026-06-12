@@ -1,0 +1,93 @@
+{
+  "id": "lrinec",
+  "name": "LRINEC Score",
+  "version": "1.0.0",
+  "category": "infectious_disease",
+  "type": "points",
+  "status": "reference",
+  "description": "Laboratory Risk Indicator for Necrotizing Fasciitis: screens for necrotizing soft tissue infection in patients with severe cellulitis or abscess.",
+  "citation": "Wong CH, et al. The LRINEC (Laboratory Risk Indicator for Necrotizing Fasciitis) score: a tool for distinguishing necrotizing fasciitis from other soft tissue infections. Crit Care Med. 2004;32(7):1535-41.",
+  "inputs": [
+    {
+      "id": "crp",
+      "label": "C-reactive protein",
+      "type": "number",
+      "unit": "mg/L",
+      "min": 0,
+      "max": 2000,
+      "ranges": [
+        { "max_lt": 150, "points": 0 },
+        { "min": 150, "points": 4 }
+      ]
+    },
+    {
+      "id": "wbc",
+      "label": "White blood cell count",
+      "type": "number",
+      "unit": "×10³/µL",
+      "min": 0,
+      "max": 500,
+      "ranges": [
+        { "max_lt": 15, "points": 0 },
+        { "max": 25, "points": 1 },
+        { "min_gt": 25, "points": 2 }
+      ]
+    },
+    {
+      "id": "hemoglobin",
+      "label": "Hemoglobin",
+      "type": "number",
+      "unit": "g/dL",
+      "min": 0,
+      "max": 30,
+      "ranges": [
+        { "min_gt": 13.5, "points": 0 },
+        { "min": 11, "points": 1 },
+        { "max_lt": 11, "points": 2 }
+      ]
+    },
+    {
+      "id": "sodium",
+      "label": "Sodium",
+      "type": "number",
+      "unit": "mmol/L",
+      "min": 80,
+      "max": 200,
+      "ranges": [
+        { "min": 135, "points": 0 },
+        { "max_lt": 135, "points": 2 }
+      ]
+    },
+    {
+      "id": "creatinine",
+      "label": "Creatinine",
+      "type": "number",
+      "unit": "mg/dL",
+      "min": 0,
+      "max": 30,
+      "ranges": [
+        { "max": 1.6, "points": 0 },
+        { "min_gt": 1.6, "points": 2 }
+      ]
+    },
+    {
+      "id": "glucose",
+      "label": "Glucose",
+      "type": "number",
+      "unit": "mg/dL",
+      "min": 0,
+      "max": 2000,
+      "ranges": [
+        { "max": 180, "points": 0 },
+        { "min_gt": 180, "points": 1 }
+      ]
+    }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 13 },
+  "interpretation": [
+    { "max": 5, "risk": "Low", "text": "≤5 points: <50% probability of necrotizing fasciitis, but the score cannot rule it out — maintain clinical suspicion." },
+    { "min": 6, "max": 7, "risk": "Moderate", "text": "6–7 points: intermediate risk (50–75% probability); strongly consider further imaging/surgical consultation." },
+    { "min": 8, "risk": "High", "text": "≥8 points: high risk (>75% probability); urgent surgical evaluation is warranted." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

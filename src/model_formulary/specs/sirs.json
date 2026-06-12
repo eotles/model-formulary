@@ -1,0 +1,22 @@
+{
+  "id": "sirs",
+  "name": "SIRS Criteria",
+  "version": "1.0.0",
+  "category": "critical_care",
+  "type": "points",
+  "status": "reference",
+  "description": "Systemic Inflammatory Response Syndrome criteria: defines the inflammatory response that, with a suspected source of infection, suggests sepsis.",
+  "citation": "Bone RC, et al. Definitions for sepsis and organ failure and guidelines for the use of innovative therapies in sepsis (ACCP/SCCM Consensus Conference). Chest. 1992;101(6):1644-55.",
+  "inputs": [
+    { "id": "temp_abnormal", "label": "Temperature >38°C (100.4°F) or <36°C (96.8°F)", "type": "boolean", "points": 1 },
+    { "id": "hr_gt90", "label": "Heart rate >90 bpm", "type": "boolean", "points": 1 },
+    { "id": "rr_or_paco2", "label": "Respiratory rate >20 breaths/min or PaCO₂ <32 mmHg", "type": "boolean", "points": 1 },
+    { "id": "wbc_abnormal", "label": "WBC >12,000/µL, <4,000/µL, or >10% bands", "type": "boolean", "points": 1 }
+  ],
+  "result": { "unit": "criteria met", "min": 0, "max": 4 },
+  "interpretation": [
+    { "max": 1, "risk": "SIRS negative", "text": "<2 criteria: does not meet the SIRS definition." },
+    { "min": 2, "risk": "SIRS positive", "text": "≥2 criteria: meets SIRS definition; with suspected infection this suggests sepsis (1992 consensus definitions)." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}

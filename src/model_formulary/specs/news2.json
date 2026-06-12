@@ -1,0 +1,104 @@
+{
+  "id": "news2",
+  "name": "NEWS2 (National Early Warning Score 2)",
+  "version": "1.0.0",
+  "category": "critical_care",
+  "type": "points",
+  "status": "reference",
+  "description": "Standardized early warning score for detecting clinical deterioration in adult patients (SpO₂ Scale 1; use clinical judgment for patients with hypercapnic respiratory failure).",
+  "citation": "Royal College of Physicians. National Early Warning Score (NEWS) 2: Standardising the assessment of acute-illness severity in the NHS. RCP, 2017.",
+  "inputs": [
+    {
+      "id": "respiratory_rate",
+      "label": "Respiratory rate",
+      "type": "number",
+      "unit": "breaths/min",
+      "min": 0,
+      "max": 80,
+      "ranges": [
+        { "max": 8, "points": 3 },
+        { "max": 11, "points": 1 },
+        { "max": 20, "points": 0 },
+        { "max": 24, "points": 2 },
+        { "min": 25, "points": 3 }
+      ]
+    },
+    {
+      "id": "spo2",
+      "label": "Oxygen saturation (Scale 1)",
+      "type": "number",
+      "unit": "%",
+      "min": 50,
+      "max": 100,
+      "ranges": [
+        { "max": 91, "points": 3 },
+        { "max": 93, "points": 2 },
+        { "max": 95, "points": 1 },
+        { "min": 96, "points": 0 }
+      ]
+    },
+    { "id": "supplemental_o2", "label": "Supplemental oxygen", "type": "boolean", "points": 2 },
+    {
+      "id": "temperature",
+      "label": "Temperature",
+      "type": "number",
+      "unit": "°C",
+      "min": 25,
+      "max": 45,
+      "ranges": [
+        { "max": 35.0, "points": 3 },
+        { "max": 36.0, "points": 1 },
+        { "max": 38.0, "points": 0 },
+        { "max": 39.0, "points": 1 },
+        { "min_gt": 39.0, "points": 2 }
+      ]
+    },
+    {
+      "id": "systolic_bp",
+      "label": "Systolic blood pressure",
+      "type": "number",
+      "unit": "mmHg",
+      "min": 30,
+      "max": 320,
+      "ranges": [
+        { "max": 90, "points": 3 },
+        { "max": 100, "points": 2 },
+        { "max": 110, "points": 1 },
+        { "max": 219, "points": 0 },
+        { "min": 220, "points": 3 }
+      ]
+    },
+    {
+      "id": "heart_rate",
+      "label": "Heart rate",
+      "type": "number",
+      "unit": "bpm",
+      "min": 0,
+      "max": 300,
+      "ranges": [
+        { "max": 40, "points": 3 },
+        { "max": 50, "points": 1 },
+        { "max": 90, "points": 0 },
+        { "max": 110, "points": 1 },
+        { "max": 130, "points": 2 },
+        { "min": 131, "points": 3 }
+      ]
+    },
+    {
+      "id": "consciousness",
+      "label": "Level of consciousness (ACVPU)",
+      "type": "select",
+      "options": [
+        { "value": "alert", "label": "Alert", "points": 0 },
+        { "value": "cvpu", "label": "Confusion, Voice, Pain, or Unresponsive", "points": 3 }
+      ]
+    }
+  ],
+  "result": { "unit": "points", "min": 0, "max": 20 },
+  "interpretation": [
+    { "max": 4, "risk": "Low", "text": "0–4 points: low risk; routine ward-based monitoring (note: a score of 3 in any single parameter warrants urgent review)." },
+    { "min": 5, "max": 6, "risk": "Medium", "text": "5–6 points: key threshold for urgent clinical review and increased monitoring frequency." },
+    { "min": 7, "risk": "High", "text": "≥7 points: emergency assessment by critical-care-competent team; consider higher level of care." }
+  ],
+  "disclaimer": "For research and education only. Not a medical device and not a substitute for clinical judgment."
+}
